@@ -1,0 +1,42 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    environment:
+      # Overrides .env's MONGODB_URI so the backend reaches the `mongo`
+      # service by its container name instead of localhost.
+      MONGODB_URI: mongodb://mongo:27017
+    depends_on:
+      - mongo
+    volumes:
+      - documents_data:/app/documents
+      - vectorstore_data:/app/vectorstore
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  documents_data:
+  vectorstore_data:

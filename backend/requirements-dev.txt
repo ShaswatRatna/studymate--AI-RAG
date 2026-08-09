@@ -1,0 +1,8 @@
+-r requirements.txt
+
+# --- Testing ---
+pytest==8.3.3
+httpx==0.27.2
+python-dotenv==1.0.1
+mongomock==4.2.0.post1
+reportlab==4.2.5     # only used to generate a real PDF fixture in tests

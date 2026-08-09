@@ -1,0 +1,32 @@
+# --- Web framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-multipart==0.0.9
+email-validator==2.2.0
+
+# --- Auth ---
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.0
+
+# --- Database ---
+pymongo==4.8.0
+
+# --- RAG pipeline: loading + chunking ---
+pypdf==4.3.1
+python-docx==1.1.2
+langchain-text-splitters==0.3.0
+
+# --- RAG pipeline: embeddings + vector store ---
+# sentence-transformers pulls in torch — real semantic embeddings for
+# production. Requires network access to huggingface.co on first run to
+# download model weights. Not needed to run the test suite (see
+# requirements-dev.txt / rag/embeddings.py DeterministicEmbeddingProvider).
+sentence-transformers==3.1.1
+faiss-cpu==1.8.0.post1
+numpy==1.26.4
+
+# --- RAG pipeline: generation (install only the provider(s) you use) ---
+openai==1.51.0
+google-generativeai==0.8.1
